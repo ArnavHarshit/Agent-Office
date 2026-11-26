@@ -80,6 +80,21 @@ Later, `/agent-office:office` opens the premium office. The free one is still at
 
 ---
 
+## No Synty pack? Build it from free packs
+
+The same premium office can be built from free CC0 models instead. It looks simpler (Kenney's flat-coloured furniture, Quaternius people), and small desk clutter such as pens, snacks and ducting is left out, but every room, desk, wall and person is there, with the same live agents and Mixamo animations.
+
+| | What | Cost | Put it in |
+|---|---|---|---|
+| 1 | **Kenney Furniture Kit** | free, CC0 | [kenney.nl/assets/furniture-kit](https://kenney.nl/assets/furniture-kit) → unzip into `~/.agent-office/free-assets/kenney-furniture` |
+| 2 | **Quaternius Ultimate Modular Men** and **Women**, the "Humanoid Rig" folder of each | free, CC0 | [quaternius.com](https://quaternius.com) → `~/.agent-office/free-assets/quaternius-men` and `quaternius-women` |
+| 3 | The 11 **Mixamo** clips above (optional) | free, Adobe account | `~/.agent-office/free-assets/mixamo` |
+| 4 | **Blender** 4.2 or newer | free | [blender.org](https://www.blender.org/download/) |
+
+Then run `/agent-office:premium-free` in Claude Code (or `node plugin/premium/build-free.mjs`). It writes to the same `~/.agent-office/premium/models` folder, so the office opens at the same address. Running the Synty build later replaces it.
+
+How it works: `plugin/premium/free_map.py` says which free model stands in for each Synty piece and at what size; `free_to_gltf.py` fits each one to the Synty piece's size and pivot, renames the Quaternius bones to Synty's names, evens out the bone roll between the men's and women's rigs, and the usual `mixamo_to_synty.py` retargets the clips.
+
 ## Inside the office
 - **Overview:** drag to orbit, scroll to zoom; room buttons at the top.
 - **Walk in:** `W A S D` to walk, `Shift` to run. Walk up to an agent and press **E** to ask what they're working on.

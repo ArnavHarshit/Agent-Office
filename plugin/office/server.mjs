@@ -121,7 +121,8 @@ function handler(req, res) {
     return;
   }
 
-  if (req.method === 'GET') { serveStatic(req, res); return; }
+  // HEAD too: the premium app probes /models/synty_anims.glb with HEAD before loading it (Node drops the body).
+  if (req.method === 'GET' || req.method === 'HEAD') { serveStatic(req, res); return; }
   res.writeHead(404, CORS).end();
 }
 

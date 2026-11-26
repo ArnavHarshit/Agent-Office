@@ -28,8 +28,12 @@ def strip(name):
     return name.split(':')[-1]
 
 
-bpy.ops.wm.read_factory_settings(use_empty=True)
-bpy.ops.import_scene.fbx(filepath=target_fbx)
+if target_fbx.lower().endswith('.blend'):
+    # free build: rig.blend from free_to_gltf.py (a Quaternius character with Synty bone names)
+    bpy.ops.wm.open_mainfile(filepath=target_fbx)
+else:
+    bpy.ops.wm.read_factory_settings(use_empty=True)
+    bpy.ops.import_scene.fbx(filepath=target_fbx)
 tgt = next(o for o in bpy.data.objects if o.type == 'ARMATURE')
 tgt.animation_data_create()
 scene = bpy.context.scene
