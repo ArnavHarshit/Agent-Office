@@ -8,3 +8,6 @@ premium-app/public/
 *.fbx
 assets-src/
 __pycache__/
+
+# CC0 Quaternius characters for the free premium build (Synty/Mixamo FBX stay ignored)
+!assets/free/**/*.fbx
